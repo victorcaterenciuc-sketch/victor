@@ -1,0 +1,92 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #2e7d32;
+    color: rgb(245, 243, 243);
+    text-align: center;
+    padding: 30px;
+}
+
+nav {
+    background: #ffffff;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: rgb(10, 10, 10);
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+#hero {
+    background: url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854') center/cover;
+    color: rgb(20, 19, 19);
+    text-align: center;
+    padding: 120px 20px;
+}
+
+#hero h2 {
+    font-size: 3rem;
+}
+
+#hero button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #4caf50;
+    color: white;
+    cursor: pointer;
+}
+
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 280px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #dddddd;
+    box-shadow: 0 2px 8px rgba(255, 254, 254, 0.1);
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+}
+
+form button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+footer {
+    background: #1b5e20;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
