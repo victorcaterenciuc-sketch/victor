@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialBook</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+background:#111827;
+color:#fff;
+}
+
+header{
+background:#1f2937;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+text-align:center;
+box-shadow:0 3px 10px rgba(0,0,0,.4);
+}
+
+.container{
+width:700px;
+max-width:95%;
+margin:30px auto;
+}
+
+.card{
+background:#1f2937;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+background:#374151;
+color:white;
+}
+
+textarea{
+height:100px;
+resize:none;
+}
+
+button{
+padding:10px 18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:5px;
+font-weight:bold;
+transition:.3s;
+}
+
+.publicar{
+background:#3b82f6;
+color:white;
+}
+
+.curtir{
+background:#ef4444;
+color:white;
+}
+
+.comentar{
+background:#10b981;
+color:white;
+}
+
+.editar{
+background:#f59e0b;
+color:white;
+}
+
+.excluir{
+background:#6b7280;
+color:white;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.post img{
+width:100%;
+margin-top:15px;
+border-radius:12px;
+}
+
+.info{
+color:#9ca3af;
+font-size:13px;
+margin-bottom:10px;
+}
+
+.comentario{
+background:#374151;
+padding:10px;
+border-radius:8px;
+margin-top:8px;
+}
+</style>
+
+</head>
+<body>
+
+<header>📱 SocialBook</header>
+
+<div class="container">
+
+<div class="card">
+
+<input id="autor" placeholder="Seu nome">
+
+<textarea id="mensagem" placeholder="Compartilhe algo..."></textarea>
+
+<input id="foto" placeholder="URL da imagem">
+
+<button class="publicar" onclick="publicar()">Publicar</button>
+
+</div>
+
+<div id="feed"></div>
+
+</div>
+
+<script>
+
+function publicar(){
+
+let autor=document.getElementById("autor").value;
+let mensagem=document.getElementById("mensagem").value;
+let foto=document.getElementById("foto").value;
+
+if(autor==""||mensagem==""){
+alert("Preencha os campos.");
+return;
+}
+
+let data=new Date().toLocaleString();
+
+let post=document.createElement("div");
+post.className="card post";
+
+post.innerHTML=`
+
+<h2>${autor}</h2>
+
+<div class="info">${data}</div>
+
+<p class="texto">${mensagem}</p>
+
+${foto?`<img src="${foto}">`:''}
+
+<div style="margin-top:15px;">
+
+<button class="curtir" onclick="like(this)">
+❤️ <span>0</span>
+
+</button>
+
+<button class="editar" onclick="editar(this)">
+✏️ Editar
+</button>
+
+<button class="excluir" onclick="remover(this)">
+🗑️ Excluir
+</button>
+
+</div>
+
+<div style="margin-top:15px;">
+
+<input placeholder="Digite um comentário">
+
+<button class="comentar" onclick="comentar(this)">
+Enviar
+</button>
+
+<div class="lista"></div>
+
+</div>
+
+`;
+
+feed.prepend(post);
+
+mensagem.value="";
+foto.value="";
+
+}
+
+function like(btn){
+let span=btn.querySelector("span");
+span.innerHTML++;
+}
+
+function remover(btn){
+btn.closest(".post").remove();
+}
+
+function editar(btn){
+
+let texto=btn.closest(".post").querySelector(".texto");
+
+let novo=prompt("Editar postagem",texto.innerHTML);
+
+if(novo)
+texto.innerHTML=novo;
+
+}
+
+function comentar(btn){
+
+let area=btn.parentElement;
+
+let input=area.querySelector("input");
+
+if(input.value=="") return;
+
+let div=document.createElement("div");
+
+div.className="comentario";
+
+div.innerHTML=input.value;
+
+area.querySelector(".lista").appendChild(div);
+
+input.value="";
+
+}
+
+</script>
+
+</body>
+</html>
