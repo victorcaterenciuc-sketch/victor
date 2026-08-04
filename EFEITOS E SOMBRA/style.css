@@ -1,0 +1,107 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+    color:#222;
+    transition:0.4s;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    background:#1877f2;
+    color:white;
+}
+
+header button{
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+main{
+    display:flex;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.post{
+    width:600px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+.post img{
+    width:100%;
+    margin:15px 0;
+    border-radius:10px;
+}
+
+.acoes{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.acoes button{
+    background:#1877f2;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#comentario{
+    width:100%;
+    padding:10px;
+    margin-top:15px;
+}
+
+#enviar{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    background:green;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.comentario{
+    background:#ececec;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+}
+
+/* Tema escuro */
+
+.dark{
+    background:#181818;
+    color:white;
+}
+
+.dark .post{
+    background:#2d2d2d;
+}
+
+.dark .comentario{
+    background:#444;
+    color:white;
+}
+
+.dark header{
+    background:#111;
+}
